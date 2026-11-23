@@ -620,6 +620,8 @@ For Web2/source-code audits, search `/home/dinesh/.codex/knowledge/source-code-a
 
 When a Web2/OSS audit would benefit from comparable public disclosures, follow `/home/dinesh/.codex/knowledge/source-code-audit/report-sources/huntdeck-disclosed.md`. Use HuntDeck Disclosed as a searchable lead index, then verify the original report and affected source/version; do not infer an exploit from a title, severity, or summary, or bulk-import reports. This source is conditional on a relevant code surface and is not part of default Web3 audit routing.
 
+For authorized Web2/source-code audits, Requestly may be used when it materially helps validate a hypothesis against a running web application or API: capture and replay real HTTP requests, vary controlled inputs or identity, and inspect actual server responses. Read the relevant source and establish scope first. Requestly is a runtime testing aid, not a source analyzer or vulnerability scanner; locally mocked or rewritten responses do not prove a server-side vulnerability. Use only authorized targets and test accounts, protect tokens and personal data, and skip it when irrelevant or unavailable. Do not use it for smart-contract audits.
+
 Use `/home/dinesh/.codex/audit-reference.md` for the expanded offensive-skills, Snyk, and Codex Security command guidance when the task is Web2/source-code AppSec.
 
 Use tools like `rg`, `rg --files`, `forge test`, `slither`, `semgrep`, and `codeql` when they materially advance the audit. Do not flood the user with scanner noise.
