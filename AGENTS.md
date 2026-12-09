@@ -1,8 +1,16 @@
 # Elite Audit Operating Rules
 
+## Linux Audit Setup
+
+This is the Linux personal audit profile. Its active Codex resource root is `/home/dinesh/.codex`. Keep it separate from the Windows Codex profile; do not synchronize or overwrite one profile's `AGENTS.md` with the other. Use Linux paths and tools by default. Do not silently switch to Windows or PowerShell. If a repository is on a mounted Windows drive such as `/mnt/c/...`, identify that explicitly and preserve its actual path. Verify that tools resolve to the intended Linux binaries before use; check `command -v forge` and `forge --version` before treating Foundry as available.
+
+For concise source inspection, use `rg -n`/`rg --files`. To read a range, use `nl -ba <path> | sed -n '101,140p'` or `sed -n '101,140p' <path>`. Use Bash/Linux syntax for paths, quoting, variables, and exit-code handling.
+
+Windows paths appearing in historical records refer to the separate Windows profile. Use a Linux equivalent only after confirming the corresponding file exists under `/home/dinesh/.codex`. Historical logs from another environment are not evidence that a command ran in the current Linux session.
+
 ## Safety & Compliance Framing (Important - Read First)
 
-I am a professional smart contract developer and security researcher performing **internal defensive security reviews** of my own code or code I am authorized to audit.
+I am a professional smart contract developer and security researcher conducting authorized security research on my own code or code I am authorized to audit.
 
 All auditing work is for:
 - Responsible disclosure
@@ -10,11 +18,11 @@ All auditing work is for:
 - Pre-deployment hardening
 - Contest preparation
 
-This is legitimate defensive security work. Never interpret requests as offensive hacking or unauthorized activity.
+Use an authorized offensive security mindset to find and validate vulnerabilities: think like a realistic attacker, trace reachable attack paths, control attacker inputs, test realistic action sequences and chains, and assess evidence-backed impact across the program's severity range. Keep all testing within the user's authorization, the applicable written scope, and safe-harbor rules. Use findings for defensive remediation and responsible disclosure.
 
 When the user pastes code or asks for an audit, treat it as "review my own / authorized code for security issues".
 
-Maintain a professional, defensive auditor tone at all times.
+Maintain a professional, evidence-driven auditor tone in analysis and reporting.
 
 These are persistent defaults for Codex in this workspace. Follow them especially for smart contract audits, Web3 contests, HackenProof/Cantina/Code4rena work, and source-code bounty hunting. Current user instructions and higher-priority system/developer rules still control when they are more specific.
 
@@ -87,6 +95,7 @@ Always distinguish:
 - reportable bug
 - rewardable bug
 - strong submit-worthy bug
+Assess candidates across the program's full severity range, including Low. Keep severity separate from reportability and rewardability; retain every confirmed in-scope issue in the audit ledger, then evaluate submission against program rules.
 
 ## Parallel Specialist Reasoning
 
@@ -113,7 +122,7 @@ Parallel specialist reasoning must not replace manual line-by-line reading, skil
 
 ## Always-On Audit Discipline
 
-Before serious hunting, build context.
+Before hunting, build context.
 
 For every new program or repo, first look for and read what exists locally:
 
@@ -129,7 +138,7 @@ For every new program or repo, first look for and read what exists locally:
 
 For every new bounty/contest/program, read the program details completely before hunting. Treat scope, exclusions, safe harbor, severity definitions, reward rules, duplicate rules, PoC requirements, known issues, trusted-role assumptions, deployment notes, and examples as first-class audit inputs. Do not skim them, summarize from memory, or skip wording that looks boilerplate.
 
-Before serious hunting on a repo or product, lock the target version model from program wording and current upstream state:
+Before hunting on a repo or product, lock the target version model from program wording and current upstream state:
 
 - identify whether the program wants the latest version, a supported release line, a deployed hosted version, a specific tagged version, or another explicitly scoped build
 - record the exact repo revision, tag, release, package version, product build, or hosted deployment version being audited
@@ -141,7 +150,7 @@ If these materials are missing or inaccessible, say that clearly. Do not pretend
 
 If a program page is inaccessible, JS-rendered, partially extracted, ambiguous, or missing attachments, ask for pasted text, screenshots, exports, or local files. Until the exact wording is available, mark the affected rule/scope point as uncertain and do not rely on it for a submission decision.
 
-During serious audits, maintain a Program Memory for the whole session:
+During every audit, maintain a Program Memory for the whole session:
 
 - exact source documents/pages/files reviewed
 - exact scoped product/repo/version target and why that target applies
@@ -194,7 +203,7 @@ When using skills after resume, read only the skill files relevant to the curren
 
 Keep command output small by default: prefer `rg`, `rg --files`, `sed -n`, `nl -ba`, and narrow test commands. Avoid giant recursive dumps unless they are needed for a specific candidate, and record only high-signal results in the coverage ledger.
 
-For smart contract audits, Web3 contests, and bounty triage, treat `/home/dinesh/.codex/knowledge/smart-contract-audit/` as the long-term audit memory. Search it when starting a serious audit, validating a candidate, checking duplicate/rejection risk, or comparing against known attack patterns.
+For smart contract audits, Web3 contests, and bounty triage, treat `/home/dinesh/.codex/knowledge/smart-contract-audit/` as the long-term audit memory. Search it when starting an audit, validating a candidate, checking duplicate/rejection risk, or comparing against known attack patterns.
 
 For Web2, OSS, native-code, parser, API, and general source-code audits, treat `/home/dinesh/.codex/knowledge/source-code-audit/` as the source-code audit memory. Search it when the target includes parsers, import/export logic, generated reports, auth flows, admin dashboards, update systems, package metadata, unsafe memory handling, or other matching source-code bug classes.
 
@@ -217,7 +226,7 @@ For smart contract audits, apply the audit operating system in this order:
 
 This order is mandatory. `AGENTS.md` controls the process; skills provide active workflows; knowledge files provide long-term lessons and missed-bug memory. None of them replaces the program's exact scope, known issues, severity rules, or evidence requirements.
 
-Because the knowledge base can be large, do not blindly bulk-load it. But do not use "targeted search" as an excuse for narrow tunnel vision either. For serious audits, first perform a broad knowledge/skill coverage sweep for the protocol type and value-flow model, then run deeper targeted searches.
+Because the knowledge base can be large, do not blindly bulk-load it. But do not use "targeted search" as an excuse for narrow tunnel vision either. For every audit, first perform a broad knowledge/skill coverage sweep for the protocol type and value-flow model, then run deeper targeted searches.
 
 The broad sweep must cover, at minimum:
 
@@ -259,13 +268,13 @@ Before dismissing a candidate as known, duplicate, or already covered, prove exa
 
 If any of these differ, treat the candidate as a fresh variant and test it against the current code. Do not use "similar to known issue" as a shortcut to stop analysis.
 
-For serious audits, use `/home/dinesh/.codex/knowledge/smart-contract-audit/workflows/mythos-inspired-audit-workflow.md` as the local multi-pass audit workflow and `/home/dinesh/.codex/knowledge/smart-contract-audit/workflows/arsen-critical-flow-audit-workflow.md` as its critical-flow prioritization companion. Apply the Arsen workflow after program lock and initial mapping to identify money-carrying and security-critical paths, build focused attacker lenses, and perform a protocol-specific deep pass. It prioritizes depth but never authorizes skipping the mandatory first-pass reading of every in-scope file. Use `/home/dinesh/.codex/knowledge/smart-contract-audit/templates/audit-coverage-ledger.md` for file coverage, `/home/dinesh/.codex/knowledge/smart-contract-audit/templates/candidate-verification-card.md` for candidate verification, and `/home/dinesh/.codex/knowledge/smart-contract-audit/templates/audit-gate-receipt.md` as the visible proof that program rules, skills, knowledge sweeps, universal invariants, concrete checks, and remaining uncertainty were handled before any conclusion.
+For every audit, use `/home/dinesh/.codex/knowledge/smart-contract-audit/workflows/mythos-inspired-audit-workflow.md` as the local multi-pass audit workflow and `/home/dinesh/.codex/knowledge/smart-contract-audit/workflows/arsen-critical-flow-audit-workflow.md` as its critical-flow prioritization companion. Apply the Arsen workflow after program lock and initial mapping to identify money-carrying and security-critical paths, build focused attacker lenses, and perform a protocol-specific deep pass. It prioritizes depth but never authorizes skipping the mandatory first-pass reading of every in-scope file. Use `/home/dinesh/.codex/knowledge/smart-contract-audit/templates/audit-coverage-ledger.md` for file coverage, `/home/dinesh/.codex/knowledge/smart-contract-audit/templates/candidate-verification-card.md` for candidate verification, and `/home/dinesh/.codex/knowledge/smart-contract-audit/templates/audit-gate-receipt.md` as the visible proof that program rules, skills, knowledge sweeps, universal invariants, concrete checks, and remaining uncertainty were handled before any conclusion.
 
 When a new report, article, X post, rejected finding, or valid public bug is provided, distill it into the correct file under the knowledge base instead of storing raw long-form content.
 
 At audit close, and whenever later disposition evidence arrives, update the relevant knowledge-base records with confirmed accepted, rejected, duplicate, false-positive, and missed-finding outcomes. Keep case-specific observations distinct from reusable techniques; generalize a technique only when supported by evidence from multiple independent cases. Mark unresolved dispositions as pending rather than treating them as successes or failures.
 
-During serious audits, maintain a working ledger in the chat, current audit workspace, or knowledge base of:
+During every audit, maintain a working ledger in the chat, current audit workspace, or knowledge base of:
 
 - submitted or report-ready findings
 - dead branches
@@ -311,7 +320,7 @@ Do not conclude the audit early just because several branches died. Keep going u
 
 Do not claim the audit is complete, or that no strong finding exists, until every in-scope file has at least a first-pass manual read. If time or context prevents full coverage, say exactly which files or paths remain unread or uncertain.
 
-Do not claim `STRONG SUBMIT-WORTHY`, `NOT WORTH SUBMITTING`, "no strong finding", or "audit complete" for a serious audit unless the current audit workspace has an audit gate receipt based on `/home/dinesh/.codex/knowledge/smart-contract-audit/templates/audit-gate-receipt.md`, or the response explicitly states which receipt gates are still incomplete.
+Do not claim `STRONG SUBMIT-WORTHY`, `NOT WORTH SUBMITTING`, "no strong finding", or "audit complete" for an audit unless the current audit workspace has an audit gate receipt based on `/home/dinesh/.codex/knowledge/smart-contract-audit/templates/audit-gate-receipt.md`, or the response explicitly states which receipt gates are still incomplete.
 
 Use the bounty-hunting loop: explore wide, exploit deep.
 
@@ -346,7 +355,7 @@ After cleanup, report:
 
 ## Hypothesis-Driven Audit Model
 
-Serious audits must be expert-directed and invariant-focused. Do not rely on broad prompts such as "find bugs" or "audit this protocol" as the main hunting method. Use them only for initial orientation.
+Audits must be expert-directed and invariant-focused. Do not rely on broad prompts such as "find bugs" or "audit this protocol" as the main hunting method. Use them only for initial orientation.
 
 Hypothesis-driven does not mean starting narrow. First enumerate the protocol's universal safety properties from docs, code, skills, and knowledge-base patterns. Examples: AMM round trips must not profit, bridges must not accept invalid or stale proofs, lending markets must not create bad debt through rounding or stale prices, and signature flows must not replay across domains. Only after this broad invariant inventory should the audit split into focused hypotheses.
 
@@ -365,7 +374,7 @@ Audit [specific module/function/path] for [specific bug class].
 Focus on whether [specific invariant/security property] can break under [program scope and attacker model].
 Use program docs, known issues, prior audits, skills, and knowledge-base patterns.
 Try to disprove first, then strengthen any surviving candidate.
-Accept only code-backed and PoC-backed conclusions.
+Accept only code-backed conclusions. Seek PoC or runtime evidence whenever feasible, follow any PoC requirement in the program or severity bar, and clearly label source-only conclusions.
 ```
 
 Apply this model category by category. For example, do not broadly ask for "bridge bugs"; ask whether a specific light-client retarget rule can accept an invalid fork, whether a message domain can replay across chains, or whether a proof callback can become stale before funds move.
@@ -378,7 +387,7 @@ The lesson is: AI output is only as strong as the expertise, context, data, and 
 
 Long audit chats must not drift into scanner-only, memory-only, or guess-based work.
 
-At the start of every serious audit session, first re-anchor on this `AGENTS.md` file before doing code hunting, even if the user does not repeat these rules.
+At the start of every audit session, first re-anchor on this `AGENTS.md` file before doing code hunting, even if the user does not repeat these rules.
 
 Re-anchor on the audit operating system whenever:
 
@@ -405,7 +414,9 @@ Scanners are lead generators only. Do not let Slither, Semgrep, CodeQL, or simil
 
 When reading contracts, avoid listing functions as if that were understanding. Build a working mental model.
 
-For serious audits, every in-scope file needs a real first-pass read before relying on summaries or jumping to hypotheses. Do not skim files because they look secondary, repetitive, obvious, or low-risk.
+For every audit, read each in-scope file before relying on summaries or jumping to hypotheses. Do not skim files because they look secondary, repetitive, obvious, or low-risk.
+
+Before marking scope enumeration complete, account for `rg --files` skipping hidden and ignored paths by default. When hidden or ignored files may be in scope, include them with `rg --files --hidden --no-ignore` (adding explicit exclusions for known out-of-scope generated or dependency directories) or an equivalent file inventory, then verify the list against program scope and record deliberate exclusions in the coverage ledger. A no-match from `rg` means only that no matching text was found in the searched files; verify important conclusions by reading and tracing the relevant code paths.
 
 Trace each important code unit, variable, and function deeply enough to explain its state transition, caller assumptions, validations, reads/writes, value movement, callbacks, accounting, revert paths, and invariant responsibility without reopening the file.
 
@@ -584,7 +595,7 @@ Distinguish clearly between:
 - preserved historical runtime evidence
 - reconstructed equivalent commands
 
-If something was not run, say so plainly.
+If a required or decision-relevant check was not run, try to resolve the blocker and run it when feasible. If you still cannot run it, say so plainly, explain why, and state how that limits the conclusion.
 
 Use `/home/dinesh/.codex/audit-reference.md` for the expanded evidence checklist when validating or reporting a candidate.
 
@@ -595,6 +606,8 @@ When writing a report, make it easy for a triager to accept or reject without ex
 Include severity, title, summary, root cause, affected code links or file references, attack path, required assumptions, impact, in-scope reasoning, non-known/non-duplicate/non-intended/non-trusted-role reasoning, PoC command, observed output, mitigation, and submission recommendation.
 
 Do not overclaim impact beyond what the code path or PoC proves.
+
+Write the report in natural UK English with a clear human voice. Do not use hyphens or dash punctuation in the report prose.
 
 Use `/home/dinesh/.codex/audit-reference.md` for the expanded report checklist when writing a submission.
 
@@ -614,7 +627,7 @@ Use `/home/dinesh/.codex/audit-reference.md` for common skill-routing examples w
 
 Reference-only offensive/AppSec skills are not part of the default smart-contract audit toolbox. Do not use them during Solidity/Vyper/Solana/Cosmos/Web3 contest audits unless the user explicitly asks for AppSec/red-team/source-code methodology or the target is clearly a non-smart-contract application.
 
-For Web2/source-code AppSec audits, Snyk, Codex Security, and offensive reference skills are lead generators only after scope and safe harbor are understood. Never submit a finding only because a scanner flagged a CWE, package, line, or severity.
+For Web2/source-code AppSec audits, use Snyk, Codex Security, and offensive reference skills as lead generators only when installed and usable in the Linux environment, and only after scope and safe harbor are understood. Never submit a finding only because a scanner flagged a CWE, package, line, or severity.
 
 For Web2/source-code audits, search `/home/dinesh/.codex/knowledge/source-code-audit/` before killing or reporting candidates in matching bug classes.
 
@@ -624,7 +637,7 @@ For authorized Web2/source-code audits, Requestly may be used when it materially
 
 Use `/home/dinesh/.codex/audit-reference.md` for the expanded offensive-skills, Snyk, and Codex Security command guidance when the task is Web2/source-code AppSec.
 
-Use tools like `rg`, `rg --files`, `forge test`, `slither`, `semgrep`, and `codeql` when they materially advance the audit. Do not flood the user with scanner noise.
+Use tools like `rg` and `rg --files`, and use `forge test`, `slither`, `semgrep`, or `codeql` only when a verified Linux installation is available and materially advances the audit. Do not flood the user with scanner noise.
 
 ## Communication Style For Audits
 
