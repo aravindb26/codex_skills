@@ -1,8 +1,8 @@
 # Tracked Upstream Sources
 
-Last reviewed: 2026-11-07
+Last reviewed: 2026-11-28
 
-Latest refresh: [2026-11-07 source and report review](source-refresh-2026-11-07.md).
+Latest refresh: [2026-11-28 source and report review](source-refresh-2026-11-28.md).
 
 This is the canonical URL registry for Codex audit tooling, knowledge feeds, and reference libraries maintained in this workspace. It intentionally excludes incidental article/report links already stored with their individual knowledge cards.
 
